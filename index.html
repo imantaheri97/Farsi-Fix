@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>فارسیِ به‌هم‌ریخته | Farsi Fix</title>
+<link rel="stylesheet" href="style.css">
+<header><nav>
+<div class="brand"><span class="logo">ف<svg viewBox="0 0 20 20"><path fill="white" d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg></span>فارسیِ به‌هم‌ریخته <b dir="ltr">Farsi Fix</b></div>
+<span class="offline">آفلاین</span><button id="help" data-i="help">راهنما</button>
+</nav></header>
+<main>
+<section class="intro">
+<h1>متن فارسی را <span>مرتب کن<svg viewBox="0 0 160 14" preserveAspectRatio="none"><path d="M3 11Q68 -3 157 8" fill="none" stroke="#b5a0ff" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+<p>متن را بچسبان، پیش‌نمایش را ببین و نسخهٔ تمیز را کپی کن.</p>
+</section>
+<div class="tabs"><button id="tabIn" class="active">متن اصلی</button><button id="tabOut">پیش‌نمایش</button></div>
+<section class="workspace" id="workspace">
+<div class="panes">
+<div class="pane input">
+<div class="bar"><h2 data-i="text">متن اصلی</h2><button id="paste" data-i="paste">چسباندن</button><button id="clear" aria-label="پاک کردن" title="پاک کردن" data-i="trash"></button></div>
+<textarea id="source" aria-label="متن اصلی" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="متن را اینجا بچسبانید…"></textarea>
+<div class="foot"><small id="count"></small><button id="sample" data-i="file">متن نمونه</button></div>
+</div>
+<button class="arrow" id="preview" aria-label="مشاهدهٔ پیش‌نمایش" data-i="arrow"></button>
+<div class="pane result">
+<div class="bar"><h2 data-i="spark">پیش‌نمایش</h2><div class="align"><button data-i="right" title="راست‌به‌چپ" aria-label="راست‌به‌چپ" id="rtl" aria-pressed="true"></button><button data-i="left" title="چپ‌به‌راست" aria-label="چپ‌به‌راست" id="ltr" aria-pressed="false"></button></div></div>
+<div id="output" tabindex="0" dir="rtl" aria-label="متن تمیز"></div>
+<div class="foot"><small id="stats"></small><button id="changes" data-i="diff">نمایش تغییرات</button></div>
+</div></div>
+<div class="actions">
+<span data-i="lock">متن شما فقط در همین صفحه پردازش می‌شود.</span>
+<button id="download" class="border" data-i="download">دانلود <span>⌄</span></button>
+<button id="copy" class="primary" data-i="copy">کپی متن</button>
+</div></section>
+<div id="review" hidden></div>
+<section class="settings">
+<div class="group"><h2 data-i="shield">تمیزکاری مطمئن</h2>
+<label>تبدیل «ي» و «ك» به «ی» و «ک»<input id="letters" type="checkbox" checked></label>
+<label>حذف فاصلهٔ انتهای خط‌ها<input id="trim" type="checkbox" checked></label>
+<label>تنظیم فاصلهٔ نشانه‌های فارسی<input id="spacing" type="checkbox" checked></label>
+</div>
+<div class="group"><h2 data-i="sliders">اصلاح‌های اختیاری <small>با تأیید شما</small></h2>
+<label>یکدست‌کردن ارقام در نثر<select id="target" aria-label="نوع رقم"><option value="fa">فارسی</option><option value="latin">لاتین</option></select><input id="digits" type="checkbox"></label>
+<label>پیشنهاد نیم‌فاصله<input id="zwnj" type="checkbox"></label>
+<label>اتصال خط‌های شکستهٔ PDF<input id="join" type="checkbox"></label>
+</div></section>
+<div class="group strip">
+<label>تبدیل همهٔ نیم‌فاصله‌ها به فاصلهٔ معمولی<input id="spaces" type="checkbox"></label>
+<label>فقط حذف همهٔ نیم‌فاصله‌ها<input id="strip" type="checkbox"></label>
+<small>هر بار یک حالت را انتخاب کنید. این تغییر به تمام متن، حتی کد و پیوند، اعمال می‌شود و سایر اصلاح‌ها متوقف می‌شوند.</small>
+</div>
+<footer>ظاهر متن ساده پس از چسباندن به برنامهٔ مقصد هم بستگی دارد. برای حفظ جهت راست‌به‌چپ، HTML بگیرید.</footer>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="title"></h2><button data-i="close" id="close" aria-label="بستن"></button></div><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script><script src="app.js"></script>
+</html>
