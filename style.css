@@ -89,3 +89,40 @@ textarea,#output{font-size:16px;height:210px}
 .settings{margin-top:16px}.group{padding:17px;margin-bottom:14px}
 h2{font-size:16px}.foot button{padding:6px}footer{line-height:2}
 }
+#expand{color:var(--purple);background:#f6f4ff}
+.expanded .intro{display:none}
+.expanded main,.expanded nav{width:97%;max-width:none}
+.expanded header{position:sticky;top:0;z-index:3}
+.expanded nav{height:54px}
+.expanded main{padding-top:10px}
+.expanded textarea,.expanded #output{height:max(200px,calc(100dvh - 310px))}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog .bar{flex:none}
+#body{overflow:auto;overscroll-behavior:contain;padding:0 3px}
+#bulk{padding:10px 0;border-bottom:1px solid var(--line)}
+.choices,#found{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.choices{margin-top:9px}
+.choices button{background:#f1eefb;color:#5335b7;padding:7px 13px}
+.choices .accept,#review .reviewButton{color:white;background:var(--purple)}
+.choices .done{margin-right:auto}
+.suggestion{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.suggestion strong,#found strong{font-size:14px}
+.example{display:flex;gap:10px;margin-top:5px;align-items:baseline;line-height:1.9}
+.example small{min-width:30px}
+.example mark{background:#ffead9;color:#924419;box-shadow:0 0 0 1px #ffc9a1}
+.example+.example mark{background:#d3f8e8;color:#075c41;box-shadow:0 0 0 1px #9deaca}
+#found{padding:12px 22px;background:#fffaf1;border-bottom:1px solid var(--line);scroll-margin-top:65px}
+.context{flex:1;min-width:200px;overflow-wrap:anywhere}
+#source::selection{background:#ffcb5e;color:#261b10}
+#found:not([hidden])+.panes textarea{box-shadow:0 0 0 2px #ffcf7a}
+.mirror{position:absolute;visibility:hidden;top:0;right:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:2.17;pointer-events:none}
+@media(max-width:760px){
+.mirror{font-size:16px}
+.expanded textarea,.expanded #output{height:max(200px,calc(100dvh - 345px))}
+nav{gap:5px}.offline{display:none}
+#expand,.choices button{font-size:12px;padding:7px;gap:4px}
+#found{padding:10px}
+#found .choices{margin:0}
+dialog{padding:13px;max-height:92dvh}
+#bulk .choices{gap:4px}
+}

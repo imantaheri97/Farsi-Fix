@@ -2,6 +2,8 @@
 
 [فارسی](README.md) · [Desktop demo](screen.png) · [Mobile](phone.png)
 
+[Download the latest offline HTML](https://github.com/imantaheri97/Farsi-Fix/releases/latest/download/Farsi-Fix.html)
+
 Offline Persian text cleanup for mixed-script material copied from PDFs, websites and chat. No translation or rewriting.
 
 ## Use
@@ -12,6 +14,13 @@ Download **Farsi-Fix.html** and open it in a modern browser. Everything includin
 2. Compare both panes or switch to the preview tab on mobile. Direction controls change presentation only. Parentheses and characters retain their logical order.
 3. Open «نمایش تغییرات» to inspect each edit, its reason, Unicode values and one-based line and code point position in the original. Insertions point to the next character boundary.
 4. Copy Unicode plain text, download UTF-8 TXT or export escaped RTL HTML. Pasted plain text can look different depending on the destination application.
+
+## Version 1.1
+
+- Expand the editor with the fullscreen button. Exit with Esc or the exit control. An expanded in-window layout works where native fullscreen is unavailable.
+- Find a change in the original and step through matches. An insertion selects the adjacent character and shows the insertion point in context.
+- Compare suggestions using before/after snippets. Adjacent digit edits are grouped. Accept all includes rejected and off-screen suggestions. Undo all resets decisions to pending. Both actions leave automatic cleanup and PDF date decisions alone.
+- The app can suggest moving fragments of a date within one line of pasted Persian text. Check the original document before applying each repair. The app cannot infer missing digits or reliably restore scrambled text. It does not parse PDF files or images.
 
 ## Demo
 

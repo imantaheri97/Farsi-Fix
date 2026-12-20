@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <header><nav>
 <div class="brand"><span class="logo">ف<svg viewBox="0 0 20 20"><path fill="white" d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg></span>فارسیِ به‌هم‌ریخته <b dir="ltr">Farsi Fix</b></div>
-<span class="offline">آفلاین</span><button id="help" data-i="help">راهنما</button>
+<span class="offline">آفلاین</span><button id="expand" data-i="expand" aria-pressed="false"><span>تمام‌صفحه</span></button><button id="help" data-i="help">راهنما</button>
 </nav></header>
 <main>
 <section class="intro">
@@ -16,6 +16,7 @@
 </section>
 <div class="tabs"><button id="tabIn" class="active">متن اصلی</button><button id="tabOut">پیش‌نمایش</button></div>
 <section class="workspace" id="workspace">
+<div id="found" hidden role="status"></div>
 <div class="panes">
 <div class="pane input">
 <div class="bar"><h2 data-i="text">متن اصلی</h2><button id="paste" data-i="paste">چسباندن</button><button id="clear" aria-label="پاک کردن" title="پاک کردن" data-i="trash"></button></div>
@@ -52,7 +53,7 @@
 </div>
 <footer>ظاهر متن ساده پس از چسباندن به برنامهٔ مقصد هم بستگی دارد. برای حفظ جهت راست‌به‌چپ، HTML بگیرید.</footer>
 </main>
-<dialog id="modal"><div class="bar"><h2 id="title"></h2><button data-i="close" id="close" aria-label="بستن"></button></div><div id="body"></div></dialog>
+<dialog id="modal" aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button data-i="close" id="close" aria-label="بستن"></button></div><div id="bulk" hidden></div><div id="body"></div></dialog>
 <div id="toast" role="status"></div>
 <script src="engine.js"></script><script src="app.js"></script>
 </html>

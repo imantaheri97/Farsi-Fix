@@ -37,6 +37,23 @@ test('تنها رقم‌های نثر پس از قبول',()=>{
   assert.equal(analyze(s,optional).output,s)
   verify(s,'نسخهٔ v2.1.0 (ویندوز ۱۱)',optional)
 })
+test('دو الگوی تاریخ شکسته با اطلاعات ساختگی و تأیید جداگانه',()=>{
+  const text='۱۳۹۰/۰۴/ جشن کتاب مورخ ۱۲\n\n۱۴۰۳ می باشد . /۰۷/ مهلت ثبت تا تاریخ ۲۳'
+  const r=analyze(text,optional)
+  assert.equal(r.output,text)
+  assert.equal(r.warnings.length,2)
+  assert.equal(r.suggestions.length,0)
+  const fixed=analyze(text,optional,new Set(r.warnings.map(w=>w.id)))
+  assert.equal(fixed.output,'جشن کتاب مورخ ۱۳۹۰/۰۴/۱۲\n\nمهلت ثبت تا تاریخ ۱۴۰۳/۰۷/۲۳ می باشد .')
+  verify(fixed.output,fixed.output,optional)
+  assert.equal(analyze(text).output,text)
+})
+test('تاریخ سالم، تاریخ نامعتبر و کد تغییر نمی‌کنند',()=>{
+  for(const text of ['تاریخ 1403/01/18','1401/15/ تاریخ 09','1390/06/ نامعلوم 27','1390/06/\n\nتاریخ 27','```\n1402/12/ تاریخ 23\n```']){
+    assert.ok(!analyze(text).warnings.some(w=>w.date))
+    verify(text,text)
+  }
+})
 test('پاراگراف، فهرست، تلفن، شکست خط و نیم‌فاصله',()=>{
   const original='يك گزارش از 3 شهر  \r\nبه دستم رسید.\r\n\r\nتلفن 0912 345 6789\n\nمی‌روم و مي روم.\n1. سلام\n2. دنيا\n- پایان\n'
   verify(original,'یک گزارش از ۳ شهر به دستم رسید.\r\n\r\nتلفن 0912 345 6789\n\nمی‌روم و می‌روم.\n1. سلام\n2. دنیا\n- پایان\n',optional)
